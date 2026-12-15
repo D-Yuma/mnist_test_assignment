@@ -1,0 +1,2 @@
+_instantiator: lightning.pytorch.cli.instantiate_module
+learning_rate: 0.0001

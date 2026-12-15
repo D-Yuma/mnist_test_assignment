@@ -13,7 +13,7 @@
 # limitations under the License.
 """MNIST backbone image classifier example.
 
-To run: python backbone_image_classifier.py --trainer.max_epochs=50
+To run: pythonjaa backbone_image_classifier.py --trainer.max_epochs=50
 
 """
 
@@ -71,11 +71,11 @@ class LitClassifier(LightningModule):
             backbone = Backbone()
         self.backbone = backbone
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
         # use forward for inference/predictions
         return self.backbone(x)
 
-    def training_step(self, batch, batch_idx):
+    def training_step(self, batch: tuple[torch.Tensor, torch.Tensor], batch_idx:int)-> torch.Tensor:
         x, y = batch
         y_hat = self(x)
         loss = F.cross_entropy(y_hat, y)
@@ -94,7 +94,7 @@ class LitClassifier(LightningModule):
         loss = F.cross_entropy(y_hat, y)
         self.log("test_loss", loss)
 
-    def predict_step(self, batch, batch_idx, dataloader_idx=None):
+    def predict_step(self, batch: tuple[torch.Tensor, torch.Tensor], batch_idx: int, dataloader_idx: Optional[int] = None) -> torch.Tensor:
         x, _ = batch
         return self(x)
 
